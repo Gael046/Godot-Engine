@@ -348,19 +348,19 @@ L'effet « Libre » est à inventer.
 
 | | Effet | Vu en | Fait |
 |---|---|---|:---:|
-| 🥉 | Caméra qui suit avec retard | 1.1 |  |
-| 🥉 | Rotation douce du personnage | 1.1 |  |
-| 🥉 | Zombie animé à la place du cube | 1.2 |  |
-| 🥈 | Apparition de l'ennemi, qui sort du sol | 1.2 |  |
-| 🥈 | Hit flash avec `material_overlay` | 1.2 |  |
-| 🥈 | Knockback du joueur | 1.2 |  |
-| 🥈 | Screen shake avec `h_offset` / `v_offset` | 1.3 |  |
-| 🥈 | Hitstop | 1.3 |  |
-| 🥈 | Tache de sang au sol, tournée au hasard | 1.3 |  |
-| 🥈 | Tache qui s'efface en fondu | 1.3 |  |
-| 🥇 | Mort animée par tween | 1.3 |  |
-| 🥇 | Orbe qui apparaît et flotte | 1.3 |  |
-| 🥇 | Un effet de votre invention | Libre |  |
+| 🥉 | Caméra qui suit avec retard | 1.1 | ✅ |
+| 🥉 | Rotation douce du personnage | 1.1 | ✅ |
+| 🥉 | Zombie animé à la place du cube | 1.2 | ✅ |
+| 🥈 | Apparition de l'ennemi, qui sort du sol | 1.2 | ✅ |
+| 🥈 | Hit flash avec `material_overlay` | 1.2 | ✅ |
+| 🥈 | Knockback du joueur | 1.2 | ✅ |
+| 🥈 | Screen shake avec `h_offset` / `v_offset` | 1.3 | ✅ |
+| 🥈 | Hitstop | 1.3 | ✅ |
+| 🥈 | Tache de sang au sol, tournée au hasard | 1.3 | ✅ |
+| 🥈 | Tache qui s'efface en fondu | 1.3 | ✅ |
+| 🥇 | Mort animée par tween | 1.3 | ✅ |
+| 🥇 | Orbe qui apparaît et flotte | 1.3 | ✅ |
+| 🥇 | Un effet de votre invention | Libre | ❌ |
 
 </div>
 

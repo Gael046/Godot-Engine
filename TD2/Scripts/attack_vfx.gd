@@ -11,6 +11,7 @@ extends Area3D
 @onready var zone: CollisionShape3D = $CollisionShape3D
 
 func _ready() -> void:
+	body_entered.connect(_on_body_entered)
 	# Une onde s'élargit au sol jusqu'au bord de la zone, et un éclair de lumière éclaire l'arène
 	var zone_shape: SphereShape3D = zone.shape
 	var ring_material: StandardMaterial3D = ring.material_override.duplicate()
@@ -26,3 +27,7 @@ func _ready() -> void:
 	set_deferred("monitoring", false)
 	await get_tree().create_timer(lifetime).timeout
 	queue_free()
+
+func _on_body_entered(body: Node3D) -> void:
+	if body is Enemy:
+		body.take_damage(1)

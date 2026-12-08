@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://bgqxcw08o8ru3"]
+
+[ext_resource type="Script" uid="uid://d3kcicdwx6qo2" path="res://Scripts/orb.gd" id="1_caui3"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ixj6x"]
+albedo_color = Color(0, 0, 0, 1)
+emission_enabled = true
+emission = Color(1, 0.84313726, 0, 1)
+emission_energy_multiplier = 5.0
+
+[sub_resource type="SphereMesh" id="SphereMesh_caui3"]
+material = SubResource("StandardMaterial3D_ixj6x")
+radius = 0.25
+height = 0.5
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_ryljl"]
+
+[node name="Orb" type="Area3D" unique_id=1974463738]
+collision_layer = 8
+collision_mask = 2
+script = ExtResource("1_caui3")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1702949120]
+mesh = SubResource("SphereMesh_caui3")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=2112522697]
+light_color = Color(1, 0.84313726, 0, 1)
+light_energy = 1.5
+omni_range = 3.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=65663402]
+shape = SubResource("SphereShape3D_ryljl")

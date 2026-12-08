@@ -1,13 +1,13 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://druv0vjwcs6vk"]
 
-[ext_resource type="Script" path="res://Scripts/hud.gd" id="1_script"]
-[ext_resource type="Script" path="res://Scripts/touch_joystick.gd" id="2_joystick"]
-[ext_resource type="AudioStream" path="res://Effects/Sounds/sfx_twoTone.ogg" id="3_pickup"]
+[ext_resource type="Script" uid="uid://qlxghcmnlnxs" path="res://Scripts/hud.gd" id="1_script"]
+[ext_resource type="Script" uid="uid://cq7qtcaynnn5s" path="res://Scripts/touch_joystick.gd" id="2_joystick"]
+[ext_resource type="AudioStream" uid="uid://b7scecansf5pb" path="res://Effects/Sounds/sfx_twoTone.ogg" id="3_pickup"]
 
-[node name="HUD" type="CanvasLayer"]
+[node name="HUD" type="CanvasLayer" unique_id=1042345228]
 script = ExtResource("1_script")
 
-[node name="LifeLabel" type="Label" parent="."]
+[node name="LifeLabel" type="Label" parent="." unique_id=607826401]
 offset_left = 30.0
 offset_top = 20.0
 offset_right = 330.0
@@ -17,7 +17,7 @@ theme_override_constants/outline_size = 10
 theme_override_font_sizes/font_size = 40
 text = "PV : 3"
 
-[node name="ScoreLabel" type="Label" parent="."]
+[node name="ScoreLabel" type="Label" parent="." unique_id=1930203702]
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
@@ -32,7 +32,7 @@ theme_override_font_sizes/font_size = 40
 text = "0"
 horizontal_alignment = 2
 
-[node name="Joystick" type="Control" parent="."]
+[node name="Joystick" type="Control" parent="." unique_id=1854798849]
 layout_mode = 3
 anchors_preset = 2
 anchor_top = 1.0
@@ -45,6 +45,6 @@ grow_vertical = 0
 mouse_filter = 2
 script = ExtResource("2_joystick")
 
-[node name="PickupSound" type="AudioStreamPlayer" parent="."]
+[node name="PickupSound" type="AudioStreamPlayer" parent="." unique_id=92966977]
 stream = ExtResource("3_pickup")
 volume_db = -6.0

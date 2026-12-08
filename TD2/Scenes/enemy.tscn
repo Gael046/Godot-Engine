@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://rivhes4ox14l"]
+
+[ext_resource type="Script" uid="uid://bjt45oplr0cgl" path="res://Scripts/enemy.gd" id="1_hghv2"]
+[ext_resource type="PackedScene" path="res://Scenes/kenney_character.tscn" id="2_1f0kj"]
+[ext_resource type="Material" path="res://Materials/M_Skin_Zombie.tres" id="3_287tu"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_idle"]
+animation = &"IdleAnims/Root|Idle"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_run"]
+animation = &"RunAnims/Root|Run"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="Transition_start"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="Transition_to_run"]
+xfade_time = 0.1
+advance_mode = 2
+advance_condition = &"running"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="Transition_to_idle"]
+xfade_time = 0.15
+advance_mode = 2
+advance_condition = &"idle"
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_afpow"]
+states/Idle/node = SubResource("AnimationNodeAnimation_idle")
+states/Idle/position = Vector2(380, 100)
+states/Run/node = SubResource("AnimationNodeAnimation_run")
+states/Run/position = Vector2(620, 100)
+states/Start/position = Vector2(180, 100)
+transitions = ["Start", "Idle", SubResource("Transition_start"), "Idle", "Run", SubResource("Transition_to_run"), "Run", "Idle", SubResource("Transition_to_idle")]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ne65n"]
+size = Vector3(0.9, 1.8, 0.9)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hghv2"]
+size = Vector3(1.1, 1.9, 1.1)
+
+[node name="Enemy" type="CharacterBody3D" unique_id=1612460431]
+collision_layer = 4
+collision_mask = 5
+script = ExtResource("1_hghv2")
+
+[node name="Model" type="Node3D" parent="." unique_id=1707064290]
+
+[node name="KenneyCharacter" parent="Model" unique_id=404158786 instance=ExtResource("2_1f0kj")]
+skin = ExtResource("3_287tu")
+
+[node name="AnimationTree" type="AnimationTree" parent="Model" unique_id=1441716799]
+tree_root = SubResource("AnimationNodeStateMachine_afpow")
+anim_player = NodePath("../AnimationPlayer")
+parameters/conditions/idle = true
+parameters/conditions/running = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=982145230]
+shape = SubResource("BoxShape3D_ne65n")
+
+[node name="Hitbox" type="Area3D" parent="." unique_id=1208043892]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hitbox" unique_id=1570680903]
+shape = SubResource("BoxShape3D_hghv2")
