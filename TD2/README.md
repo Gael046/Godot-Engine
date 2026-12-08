@@ -368,6 +368,6 @@ L'effet « Libre » est à inventer.
 
 # 3. 📋 Votre rendu (à compléter dans ce README)
 
-- **Nom / Prénom** : …
+- **Nom / Prénom** : CRESPEL Gaël
 - **Ma carte de juice** : dans la colonne **Fait** de la [carte de juice](#2--carte-de-juice), mettez ✅ si vous l'avez fait, ❌ sinon.
-- **Mes défis bonus** : lesquels.
+- **Mes défis bonus** : Aucun.
